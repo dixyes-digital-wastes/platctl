@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+
+CC = cl
+BUILD_DIR = build
+TEST_BIN = $(BUILD_DIR)\test_platctl.exe
+TEST_OBJ = $(BUILD_DIR)\test_platctl.obj
+
+CFLAGS = /nologo /std:c11 /W4 /WX /utf-8
+
+DEPS = test_platctl.c ..\platctl_parse.h ..\platctl_spd.h ..\platctl_sfp.h ..\platctl_ec.h ..\include\plat_rtc_ioctl.h ..\include\plat_sfc_ioctl.h ..\include\plat_scmi_ioctl.h ..\include\plat_i2c_ioctl.h ..\include\plat_spi_ioctl.h
+
+all: test
+
+$(TEST_BIN): $(DEPS)
+	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
+	$(CC) $(CFLAGS) /I.. /I..\include /Fo$(TEST_OBJ) /Fe$(TEST_BIN) test_platctl.c
+
+test: $(TEST_BIN)
+	$(TEST_BIN)
+
+clean:
+	@if exist $(BUILD_DIR) rmdir /s /q $(BUILD_DIR)
